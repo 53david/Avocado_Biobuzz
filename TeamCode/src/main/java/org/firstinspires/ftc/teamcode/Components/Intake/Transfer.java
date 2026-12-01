@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.Components.Intake;
 
-import static org.firstinspires.ftc.teamcode.Wrappers.Hardware.Voltage;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -55,7 +54,7 @@ public class Transfer {
         State.SHOOT.power = shootPower;
     }
     private void updateHardware(){
-        motor.setPower(state.power * Voltage);
+        motor.setPower(state.power);
     }
     public void setState(State state){
         this.state = state;
