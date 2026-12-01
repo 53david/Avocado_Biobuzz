@@ -169,6 +169,12 @@ public class Chassis{
         usingTargetHeading=true;
         this.usePredictiveBreaking = usePredictiveBreaking;
     }
+    public static void turnOff(){
+        stop = true;
+    }
+    public static void turnOn(){
+        stop = false;
+    }
     public void updatePID(){
         controllerX.kp=kp;
         controllerY.kp=kp;
