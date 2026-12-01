@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Components;
+package org.firstinspires.ftc.teamcode.Components.Chassis;
 
 import static org.firstinspires.ftc.teamcode.Wrappers.Hardware.pp;
 
@@ -104,7 +104,6 @@ public class Chassis{
         targetY=y;
         targetHeading=heading-Math.floor((heading/ (Math.PI*2)))*Math.PI*2;
         usingTargetHeading=true;
-        usePredictiveBreaking = true;
 
     }
 
@@ -114,7 +113,6 @@ public class Chassis{
         this.targetY=targetY;
         rotation=targetHeading;
         usingTargetHeading=false;
-        usePredictiveBreaking = true;
     }
     public void setTargetSpecialPosition(Pose2D position)
     {
@@ -122,7 +120,6 @@ public class Chassis{
         this.targetY=position.y;
         rotation=targetHeading;
         usingTargetHeading=false;
-        usePredictiveBreaking = true;
     }
     public void setTargetPosition(Pose2D position)
     {
@@ -130,44 +127,7 @@ public class Chassis{
         targetY=position.y;
         targetHeading=position.heading;
         usingTargetHeading=true;
-        usePredictiveBreaking = true;
-    }
-    public void setTargetPosition(double x , double y , double heading, boolean usePredictiveBreaking)
-    {
-        targetX=x;
-        targetY=y;
-        targetHeading=heading-Math.floor((heading/ (Math.PI*2)))*Math.PI*2;
-        usingTargetHeading=true;
-        this.usePredictiveBreaking = usePredictiveBreaking;
 
-
-    }
-
-    public void setTargetSpecialPosition(double targetX , double targetY , double targetHeading,boolean usePredictiveBreaking)
-    {
-        this.targetX=targetX;
-        this.targetY=targetY;
-        rotation=targetHeading;
-        usingTargetHeading=false;
-        this.usePredictiveBreaking = usePredictiveBreaking;
-
-    }
-    public void setTargetSpecialPosition(Pose2D position, boolean usePredictiveBreaking)
-    {
-        this.targetX=position.x;
-        this.targetY=position.y;
-        rotation=targetHeading;
-        usingTargetHeading=false;
-        this.usePredictiveBreaking = usePredictiveBreaking;
-
-    }
-    public void setTargetPosition(Pose2D position, boolean usePredictiveBreaking)
-    {
-        targetX=position.x;
-        targetY=position.y;
-        targetHeading=position.heading;
-        usingTargetHeading=true;
-        this.usePredictiveBreaking = usePredictiveBreaking;
     }
     public static void turnOff(){
         stop = true;
@@ -194,18 +154,10 @@ public class Chassis{
         if (Double.isNaN(Odo.x) || Double.isNaN(Odo.y) || Double.isNaN(Odo.heading)) {
             return;
         }
-        double posX, posY;
-        if (usePredictiveBreaking){
-            posX = Odo.predictedX;
-            posY = Odo.predictedY;
-        }
-        else {
-            posX = Odo.x;
-            posY = Odo.y;
-        }
 
-        x = controllerX.calculate(targetX, posX);
-        y = -controllerY.calculate(targetY, posY);
+
+        x = controllerX.calculate(targetX, Odo.predictedX);
+        y = -controllerY.calculate(targetY, Odo.predictedY);
 
         heading = Odo.getHeading();
         if (heading < 0) realHeading = Math.abs(heading);

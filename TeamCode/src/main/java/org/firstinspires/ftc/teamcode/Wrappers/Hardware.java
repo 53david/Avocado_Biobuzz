@@ -14,16 +14,9 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.hardware.configuration.typecontainers.MotorConfigurationType;
 
 public class Hardware {
-    public static double Voltage = 0;
     public static Gamepad gm1,gm2,prevgm1,prevgm2;
-    public static DcMotorEx mch0, mch1, mch2, mch3;
-
+    public static DcMotorEx mch0, mch1, mch2, mch3, mch4, mch5, mch6, mch7;
     public static ServoImplEx ssh0, ssh1, ssh2, ssh3, ssh4, ssh5;
-
-    public static ColorSensor colorSensor;
-    public static DigitalChannel bb;
-    public static CRServo sch0, sch1, sch2, sch3;
-    public static AnalogInput analogInput;
     public static GoBildaPinpointDriver pp;
 
 
@@ -38,7 +31,6 @@ public class Hardware {
 
     public static void init(HardwareMap hardwareMap)
     {
-        Voltage = 12.90/hardwareMap.getAll(VoltageSensor.class).get(0).getVoltage();
 
         gm1 = new Gamepad();
         prevgm1 = new Gamepad();
@@ -50,30 +42,21 @@ public class Hardware {
         mch2=hardwareMap.get(DcMotorEx.class, "mch2");
         mch3=hardwareMap.get(DcMotorEx.class, "mch3");
 
+        mch4=hardwareMap.get(DcMotorEx.class, "mch4");
+        mch5=hardwareMap.get(DcMotorEx.class, "mch5");
+        mch6=hardwareMap.get(DcMotorEx.class, "mch6");
+        mch7=hardwareMap.get(DcMotorEx.class, "mch7");
+
         unlock(mch0);
         unlock(mch1);
         unlock(mch2);
         unlock(mch3);
+        unlock(mch4);
+        unlock(mch5);
+        unlock(mch6);
+        unlock(mch7);
 
         ssh0=hardwareMap.get(ServoImplEx.class, "ssh0");
-        ssh1=hardwareMap.get(ServoImplEx.class, "ssh1");
-        ssh2=hardwareMap.get(ServoImplEx.class, "ssh2");
-        ssh3=hardwareMap.get(ServoImplEx.class, "ssh3");
-        ssh4=hardwareMap.get(ServoImplEx.class, "ssh4");
-        ssh5=hardwareMap.get(ServoImplEx.class, "ssh5");
-
-        colorSensor=hardwareMap.get(ColorSensor.class, "colorSensor");
-        bb=hardwareMap.get(DigitalChannel.class, "bb");
-
-        sch0=hardwareMap.get(CRServo.class, "sch0");
-        sch1=hardwareMap.get(CRServo.class, "sch1");
-        sch2=hardwareMap.get(CRServo.class, "sch2");
-        sch3=hardwareMap.get(CRServo.class, "sch3");
-
-
-
-        analogInput=hardwareMap.get(AnalogInput.class , "spindexer");
-
         pp = hardwareMap.get(GoBildaPinpointDriver.class,"odo");
 
 
